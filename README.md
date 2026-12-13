@@ -5,6 +5,10 @@
 <p align="center"><strong>Show an interactive OpenStreetMap marker or open directions in a maps app.</strong></p>
 
 <p align="center">
+  <a href="https://packagist.org/packages/surfacephp/native-maps"><img alt="Packagist downloads" src="https://img.shields.io/packagist/dt/surfacephp/native-maps?style=flat-square&amp;logo=packagist"></a>
+</p>
+
+<p align="center">
   <a href="#installation">Installation</a> ·
   <a href="#usage">Usage</a> ·
   <a href="src/NativeMaps.php">PHP API</a> ·
