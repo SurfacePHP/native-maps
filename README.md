@@ -9,7 +9,8 @@
   <a href="#usage">Usage</a> ·
   <a href="src/NativeMaps.php">PHP API</a> ·
   <a href="https://github.com/SurfacePHP/surface/blob/main/docs/plugins.md">Plugin guide</a> ·
-  <a href="LICENSE">MIT</a>
+  <a href="LICENSE">MIT</a> ·
+  <a href="#sponsors">Sponsors</a>
 </p>
 
 ## Installation
@@ -44,3 +45,7 @@ stale tiles remain usable on network failure. Map data © [OpenStreetMap contrib
 The public [tile service](https://operations.osmfoundation.org/policies/tiles/) is best effort and not for bulk or offline downloads.
 
 </details>
+
+## Sponsors
+
+**Fully funded by [Layeron](https://layeron.dev).** · [Open Collective](https://opencollective.com/surfacephp) · [Become a sponsor](https://github.com/SurfacePHP/surface#sponsors)
