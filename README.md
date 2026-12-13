@@ -1,16 +1,37 @@
-# surfacephp/native-maps
+<p align="center">
+  <a href="https://github.com/SurfacePHP/surface"><img src="docs/banner.svg" alt="SurfacePHP Native Maps" width="100%"></a>
+</p>
 
-Display an interactive map in a native Android dialog, or launch external map apps.
-No WebView, JavaScript, location permission or API key is needed.
+<p align="center"><strong>Show an interactive OpenStreetMap marker or open directions in a maps app.</strong></p>
 
-Android 13+ · MIT. Install from a private Composer repository and rebuild the app.
-Each call returns a `Surface\NativeRequest`; handle errors and cancellation.
+<p align="center">
+  <a href="#installation">Installation</a> ·
+  <a href="#usage">Usage</a> ·
+  <a href="src/NativeMaps.php">PHP API</a> ·
+  <a href="https://github.com/SurfacePHP/surface/blob/main/docs/plugins.md">Plugin guide</a> ·
+  <a href="LICENSE">MIT</a>
+</p>
+
+## Installation
+
+```sh
+composer require surfacephp/native-maps
+```
+
+Rebuild your Android app (API 33+).
+
+## Usage
+
+Open a map centered on the Eiffel Tower. No API key or location permission is needed.
 
 ```php
 use Surface\NativeMaps\NativeMaps;
 
-NativeMaps::open(48.85837, 2.29448, 'Tour Eiffel', zoom: 14);
+$map = NativeMaps::open(48.85837, 2.29448, 'Tour Eiffel', zoom: 14);
 ```
+
+<details>
+<summary>API notes and limitations</summary>
 
 - `NativeMaps::open(float $latitude, float $longitude, string $label = '', int $zoom = 14)` opens a native map with a marker, drag, double-tap zoom, zoom buttons and recenter. Latitude ±85.05112878, longitude ±180, zoom 2–19. Resolves on opening, not on tile download.
 - `NativeMaps::show(float $latitude, float $longitude, string $label = '')` hands off to an external app.
@@ -21,3 +42,5 @@ The embedded view fetches visible tiles from `tile.openstreetmap.org` over HTTPS
 Tile coordinates identify the viewed area. Tiles are cached for seven days;
 stale tiles remain usable on network failure. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 The public [tile service](https://operations.osmfoundation.org/policies/tiles/) is best effort and not for bulk or offline downloads.
+
+</details>
