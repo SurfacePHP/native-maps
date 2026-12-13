@@ -9,6 +9,15 @@ use Surface\NativeRequest;
 
 final class NativeMaps
 {
+    public static function open(float $latitude, float $longitude, string $label = '', int $zoom = 14): NativeRequest
+    {
+        if (!is_finite($latitude) || !is_finite($longitude) || abs($latitude) > 85.05112878
+            || abs($longitude) > 180 || $zoom < 2 || $zoom > 19) {
+            throw new \InvalidArgumentException('Invalid Web Mercator coordinates or zoom.');
+        }
+        return Native::request('native_maps', 'open', compact('latitude', 'longitude', 'label', 'zoom'));
+    }
+
     public static function show(float $latitude, float $longitude, string $label = ''): NativeRequest
     {
         if (!is_finite($latitude) || !is_finite($longitude) || abs($latitude) > 90 || abs($longitude) > 180) {
