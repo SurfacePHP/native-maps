@@ -25,6 +25,9 @@ composer require surfacephp/native-maps
 
 Rebuild your Android app (API 33+).
 
+The iOS development backend uses a MapKit sheet for `open()` and Apple
+Maps links for search, directions and external display.
+
 ## Usage
 
 Open a map centered on the Eiffel Tower. No API key or location permission is needed.
