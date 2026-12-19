@@ -56,3 +56,8 @@ The public [tile service](https://operations.osmfoundation.org/policies/tiles/) 
 ## Sponsors
 
 **Fully funded by [Layeron](https://layeron.dev).** · [Open Collective](https://opencollective.com/surfacephp) · [Become a sponsor](https://github.com/SurfacePHP/surface#sponsors)
+
+
+## Desktop support
+
+Linux, macOS and Windows: external browser handoff only. open/show and search send coordinates or a search term to OpenStreetMap; directions opens Google Maps. No embedded map or custom label on desktop.
