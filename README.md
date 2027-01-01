@@ -19,6 +19,8 @@
 
 ## Installation
 
+With the offline SDK, run `surface plugin add native-maps` in the project. With Composer:
+
 ```sh
 composer require surfacephp/native-maps
 ```
@@ -27,6 +29,11 @@ Rebuild your Android app (API 33+).
 
 The iOS development backend uses a MapKit sheet for `open()` and Apple
 Maps links for search, directions and external display.
+Call from the foreground. A declined external handoff or an interrupted
+opening returns `false`. A missing search reply times out after 15 seconds
+and an unconfirmed sheet after 240 seconds. A visible map stays open until
+you close it or leave the app. The SDK's `tests/apple-callbacks.php --package
+native-maps` checks the marker, zoom, escaped search, dismissal and retry.
 
 ## Usage
 
@@ -46,12 +53,21 @@ $map = NativeMaps::open(48.85837, 2.29448, 'Tour Eiffel', zoom: 14);
 - `NativeMaps::directions(float $latitude, float $longitude)`
 - `NativeMaps::search(string $query)`
 
-The embedded view fetches visible tiles from `tile.openstreetmap.org` over HTTPS.
+The Android embedded view fetches visible tiles from `tile.openstreetmap.org` over HTTPS.
 Tile coordinates identify the viewed area. Tiles are cached for seven days;
 stale tiles remain usable on network failure. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
 The public [tile service](https://operations.osmfoundation.org/policies/tiles/) is best effort and not for bulk or offline downloads.
 
 </details>
+
+## Migration to 1.0.0
+
+Keep using `show()` for external display and `open()` for the mobile map.
+Invalid coordinates, an empty search or an out-of-range zoom throw
+`InvalidArgumentException`. Handle a missing external handler through the
+request's error callback. Reopen a dismissed map after returning from the
+background. `tests/android-actions.php` checks exact destination URIs with
+a local receiver, and `tests/android-checks.php` exercises drag and zoom.
 
 ## Sponsors
 
